@@ -1,0 +1,80 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "langchain-webrouter"
+version = "0.1.0"
+description = "An integration package connecting WebRouter and LangChain: keyless web search, page extraction and a document loader."
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+readme = "README.md"
+authors = [{ name = "Nimble" }]
+keywords = ["langchain", "webrouter", "web-search", "web-scraping", "document-loader", "agents"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Internet :: WWW/HTTP :: Indexing/Search",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Typing :: Typed",
+]
+requires-python = ">=3.11.0,<4.0.0"
+dependencies = [
+    "langchain-core>=1.0.0,<2.0.0",
+    "webrouter>=0.17,<1",
+]
+
+[project.urls]
+Homepage = "https://docs.webrouter.net/integrations#langchain"
+Documentation = "https://github.com/yogev-nimble/langchain-webrouter#readme"
+Repository = "https://github.com/yogev-nimble/langchain-webrouter"
+Issues = "https://github.com/yogev-nimble/langchain-webrouter/issues"
+
+[dependency-groups]
+test = [
+    "pytest>=8.3,<10.0.0",
+    "pytest-asyncio>=1.0.0,<2.0.0",
+    "pytest-socket>=0.7.0,<1.0.0",
+    "langchain-tests>=1.1.9,<2.0.0",
+]
+lint = ["ruff>=0.13.1,<0.14.0"]
+typing = ["mypy>=1.15,<3"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["langchain_webrouter"]
+
+[tool.hatch.build.targets.sdist]
+include = ["/langchain_webrouter", "/tests", "/LICENSE", "/README.md", "/pyproject.toml"]
+
+[tool.mypy]
+disallow_untyped_defs = true
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.format]
+docstring-code-format = true
+
+[tool.ruff.lint]
+select = ["A", "ASYNC", "B", "C4", "D", "E", "EM", "F", "FA", "I", "PIE", "RET", "RUF", "S", "SIM", "T20", "TID", "UP", "W"]
+ignore = ["D105", "D107"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.flake8-tidy-imports]
+ban-relative-imports = "all"
+
+[tool.ruff.lint.extend-per-file-ignores]
+"tests/**/*.py" = ["S101", "D"]
+"scripts/*.py" = ["D", "INP001"]
+
+[tool.pytest.ini_options]
+addopts = "--strict-markers --strict-config --durations=5"
+markers = ["compile: placeholder test used to compile integration tests without running them"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"

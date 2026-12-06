@@ -1,0 +1,72 @@
+---
+title: "WebRouterLoader integration"
+description: "Load web pages as documents with WebRouter using LangChain Python."
+---
+
+`WebRouterLoader` loads web pages as LangChain documents through [WebRouter](https://github.com/Nimbleway/webrouter), which routes page extraction across many scraping backends, with fallback between them, and works with no API key. For all options, see the [WebRouter documentation](https://docs.webrouter.net/).
+
+## Overview
+
+### Integration details
+
+| Class | Package | Local | Serializable | JS support |
+| :--- | :--- | :---: | :---: | :---: |
+| [`WebRouterLoader`](https://github.com/yogev-nimble/langchain-webrouter) | [`langchain-webrouter`](https://pypi.org/project/langchain-webrouter/) | ❌ | ❌ | ❌ |
+
+### Loader features
+
+| Source | Document lazy loading | Native async support |
+| :---: | :---: | :---: |
+| `WebRouterLoader` | ✅ | ✅ |
+
+## Setup
+
+No account or API key is needed.
+
+### Installation
+
+<CodeGroup>
+    ```python pip
+    pip install -U langchain-webrouter
+    ```
+    ```python uv
+    uv add langchain-webrouter
+    ```
+</CodeGroup>
+
+## Initialization
+
+```python
+from langchain_webrouter import WebRouterLoader
+
+loader = WebRouterLoader(
+    urls=["https://docs.langchain.com/oss/python/langchain/overview"],
+    format="markdown",  # or "text", "html"
+)
+```
+
+## Load
+
+```python
+docs = loader.load()
+docs[0].metadata
+```
+
+```output
+{'source': 'https://docs.langchain.com/oss/python/langchain/overview', 'title': '...', 'provider': '...'}
+```
+
+Each page becomes one document. A page that could not be read is logged and skipped; when none could be read, the error is raised.
+
+## Lazy load
+
+```python
+for doc in loader.lazy_load():
+    print(doc.metadata["source"], len(doc.page_content))
+```
+
+To load asynchronously, use `await loader.aload()`; pass `async_router=AsyncWebRouter()` for native async calls.
+
+## API reference
+
+For all options, see the [`langchain-webrouter` README](https://github.com/yogev-nimble/langchain-webrouter#readme) and the [WebRouter documentation](https://docs.webrouter.net/).
